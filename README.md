@@ -14,7 +14,7 @@ Meldet sich Windows mit „Der Computer wurde durch Windows geschützt“, geht 
 4. ETS2 starten und genau diesen Spielstand laden.
 
 Das laufende Spiel merkt sich bei Profilen aus der Steam-Cloud die alte Dateigröße und kann einen geänderten Spielstand
-deshalb nicht lesen. Solange ETS2 läuft, ändert das Programm keine Spielstände.
+deshalb nicht lesen. Solange ETS2 läuft, ändert das Programm keine Spielstände und Mods.
 
 Liegt das Profil in der Steam-Cloud und meldet Steam beim Start einen Konflikt, wähle die Dateien auf diesem PC.
 Sonst holt Steam den alten Stand zurück.
@@ -45,7 +45,8 @@ Läuft ETS2, bleibt der LKW stehen.
 | Fahrer | Fähigkeiten und Erfahrung der Angestellten |
 | Karte | Landkarte zum Anklicken: Städte, LKW-Händler, Agenturen für Fahrer, Garagen, Firmen, Bushaltestellen, Aussichtspunkte |
 | Statistik | Zähler des Profils |
-| Mods | Mod-Paket installieren und sortieren, Paket für andere erstellen |
+| Mods | Reihenfolge ändern, Mods ein- und ausschalten, Mod-Paket installieren oder für andere erstellen |
+| Online-Mods | Mods aus dem Internet installieren, aktualisieren und entfernen |
 | Backups | anlegen, wiederherstellen, löschen |
 | Experte | jedes Feld des Spielstands als Text, mit Suche |
 
@@ -63,6 +64,31 @@ Das Mausrad zoomt, Ziehen verschiebt die Karte, das Suchfeld springt zu einer St
   und gehen mit „Alle freischalten“ auf.
 - Die abgefahrenen Straßen („Karte erkundet“ in Prozent) ändert das Programm nicht.
 
+## Mods sortieren
+
+Der Reiter „Mods“ zeigt die Mods des gewählten Profils. Was oben steht, steht auch im Mod-Manager des Spiels oben.
+
+- **Verschieben:** am Griff links an die neue Stelle ziehen oder die Pfeile rechts anklicken.
+- **Ein- und ausschalten:** Häkchen setzen oder wegnehmen. Ausgeschaltete Mods stehen darunter, eingeschaltete kommen nach
+  ganz oben.
+- **Speichern:** „Reihenfolge speichern“ oder Strg+S. Vorher ändert sich nichts. „Zurücksetzen“ holt den Stand aus dem
+  Profil zurück.
+
+Bei manchen Workshop-Mods steht der Name nur bei Steam. Das Programm fragt dort ohne Anmeldung nach und schickt dafür die
+Nummern dieser Mods. Ohne Internet steht die Nummer da.
+
+## Online-Mods
+
+Der Reiter „Online-Mods“ zeigt die Mods aus <https://github.com/h7sd/ets2-mods>. Ein Klick auf „Installieren“ legt die
+Datei an die richtige Stelle:
+
+- **Plugins** kommen ins Spiel, nach `bin\win_x64\plugins`. ETS2 fragt beim nächsten Start nach den SDK-Funktionen.
+- **Mods** kommen in den Mod-Ordner. Eingeschaltet werden sie danach im Reiter „Mods“.
+- **Von einer anderen Seite** heißt: Der Knopf öffnet nur die Seite im Browser.
+
+Vor dem Einbau prüft das Programm jede Datei mit ihrer Prüfsumme. Ersetzte und entfernte Dateien liegen unter Backups. Wie
+ein Mod in die Liste kommt, steht in der Anleitung des Projekts.
+
 ## Mods für den Konvoi
 
 Im Konvoi müssen alle dieselben Mods in derselben Reihenfolge haben. Dafür gibt es `Mod-Paket.zip`.
@@ -77,7 +103,7 @@ Im Konvoi müssen alle dieselben Mods in derselben Reihenfolge haben. Dafür gib
 
 1. `Mod-Paket.zip` neben `ets2-save-manager.exe` legen. Nicht entpacken.
 2. Links das richtige Profil wählen. Auf einem frischen PC muss es in ETS2 erst angelegt und einmal gespeichert sein.
-3. Im Reiter „Mods“ auf „Installieren und sortieren“ klicken.
+3. Im Reiter „Mods“ unter „Mod-Paket“ auf „Installieren und sortieren“ klicken.
 
 Mods aus dem Steam-Workshop stecken nicht im Paket, die lädt Steam. Fehlt einer, steht daneben „In Steam abonnieren“.
 Danach noch einmal auf „Installieren und sortieren“ klicken. Die Reihenfolge ändert sich erst, wenn alle Mods da sind.
@@ -107,7 +133,8 @@ Liegt in einem Release `mods` eine `Mod-Paket.zip`, nimmt der Reiter „Mods“ 
 Sonst gilt die Datei neben dem Programm.
 
 Die Adresse steht in `src/update.rs` bei `SOURCE`. Statt eines GitHub-Projekts geht auch eine HTTPS-Adresse, unter der
-beide ZIP-Dateien liegen. Ist sie leer, sucht das Programm nichts im Internet.
+beide ZIP-Dateien liegen. Ist sie leer, sucht das Programm keine Updates. Die Adresse der Online-Mods steht in
+`src/online.rs`.
 
 Mods von anderen darf man meist nicht ohne Erlaubnis öffentlich hochladen. Dann das Mod-Paket lieber privat weitergeben und
 neben das Programm legen.
